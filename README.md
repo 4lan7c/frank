@@ -1,4 +1,4 @@
-## Um script (em bash) para pegar metadados de filmes no OMDB
+## Um script (em bash) para pegar metadados de filmes no OMDB - Open Movie Database
 
 Sintaxe:
 
