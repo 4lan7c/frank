@@ -51,7 +51,10 @@ dadosordenados=$(sed -E 's|\,+|\n|g ;                                           
 			 s|Box; |Box|g  ;                                                             # Retira o ; de Box
 			 s|Poster.+\.jpg||g' <<< $metadadosfilmes)                                    # Apaga a url do poster
 }
+<<<<<<< HEAD
 >>>>>>> 1a2e60b (Fix syntax errors and clean up script formatting)
+=======
+>>>>>>> 1a2e60b8d25b422f021a58c7a66df882abbdac70
 
 # Envia dados ordenados para o sed removendo as linhas vazias
 sed -E '/^$/d' <<< "$dadosordenados"
