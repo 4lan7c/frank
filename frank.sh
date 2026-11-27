@@ -13,13 +13,14 @@
 # -----------------------------------------------------------------------
 
 # FORMATAÇÃO DA URL
+url_format() {
 
-# Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
-filme=$(sed -E 's| |\+|g' <<< "$1")      
+	# Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
+	filme=$(sed -E 's| |\+|g' <<< "$1")      
 
-# Troca titulo por $filme e coloca dentro da variável $omdb   
-omdb=$(sed -E "s|\=.*([\&])|=$filme/\1|g; s| |%20|g" <<< "https://www.omdbapi.com/?t=titulo\&apikey=a18669d5")         
-
+	# Troca titulo por $filme e coloca dentro da variável $omdb   
+	omdb=$(sed -E "s|\=.*([\&])|=$filme/\1|g; s| |%20|g" <<< "https://www.omdbapi.com/?t=titulo\&apikey=a18669d5")         
+}
 
 # FORMATAÇÃO DOS METADADOS 
 
