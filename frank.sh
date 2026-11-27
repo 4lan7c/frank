@@ -3,8 +3,8 @@
 # -----------------------------------------------------------------------
 # Projeto   : Frank 
 # Arquivo   : frank.sh
-# Descrição : Script para pegar metadados de filmes do OMDB - Frank - In Memorian - O grande cineclubista brasileiro
-# Versão    : 0.0.1
+# Descrição : Script para pegar metadados de filmes do OMDB - Frank - In Memorian - Um dos grandes personagens do cineclubismo brasileiro
+# Versão    : 0.0.2
 # Data      : 16/10/2026 - 15:49
 # Autor     : Alan Fernandes <4lan7ernandes@proton.me>
 # Licença   : GNU/GPL v3.0
