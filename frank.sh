@@ -12,6 +12,8 @@
 # Uso: frank.sh "filme"
 # -----------------------------------------------------------------------
 
+# PROCEDIMENTOS DE VALIDAÇÃO
+
 # FORMATAÇÃO DA URL
 
 # Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
