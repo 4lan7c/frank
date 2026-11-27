@@ -36,14 +36,12 @@ dadosordenados=$(sed -E 's|\,+|\n|g ;                                           
                          s|\{||g ;                                                                    # Apaga {
 			             s|\}||g ;                                                                    # Apaga }
                          s|\n([0-9]+)|,\1|g ;                                                         # Substitui \n por vírgula seguida de (numeros)
-<<<<<<< HEAD
 		                 s|:([[:alnum:]])|: \1|g ;                                                    # Coloca um espaço em tudo que for seguido de :
 			             s|\n ||g;                                                                    # Remove \n
 			             s|([a-z])([A-Z])|\1; \2|g ;                                                  # Coloca ;+espaço entre ([a-z])([A-Z])
 		             	 s|imdb; |IMDB|g ;                                                            # Troca imdb; por IMDB 
 		            	 s|Box; |Box|g  ;                                                             # Retira o ; de Box
 		            	 s|Poster.+\.jpg||g' <<< $metadadosfilmes)                                    # Apaga a url do poster
-=======
 		         s|:([[:alnum:]])|: \1|g ;                                                    # Coloca um espaço em tudo que for seguido de :
 			 s|\n ||g;                                                                    # Remove \n
 			 s|([a-z])([A-Z])|\1; \2|g ;                                                  # Coloca ;+espaço entre ([a-z])([A-Z])
@@ -51,10 +49,6 @@ dadosordenados=$(sed -E 's|\,+|\n|g ;                                           
 			 s|Box; |Box|g  ;                                                             # Retira o ; de Box
 			 s|Poster.+\.jpg||g' <<< $metadadosfilmes)                                    # Apaga a url do poster
 }
-<<<<<<< HEAD
->>>>>>> 1a2e60b (Fix syntax errors and clean up script formatting)
-=======
->>>>>>> 1a2e60b8d25b422f021a58c7a66df882abbdac70
 
 # Envia dados ordenados para o sed removendo as linhas vazias
 sed -E '/^$/d' <<< "$dadosordenados"
