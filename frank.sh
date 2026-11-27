@@ -14,7 +14,6 @@
 
 # FORMATAÇÃO DA URL
 url_format() {
-
 	# Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
 	filme=$(sed -E 's| |\+|g' <<< "$1")      
 
@@ -23,12 +22,13 @@ url_format() {
 }
 
 # FORMATAÇÃO DOS METADADOS 
+metadados_format() {
+	# Coloca os metadados do $filme em $metadadosfilmes
+	metadadosfilmes=$(curl -s $omdb)                                                                      
 
-# Coloca os metadados do $filme em $metadadosfilmes
-metadadosfilmes=$(curl -s $omdb)                                                                      
-
-# Coloca o campo do pôster do filme dentro de $poster
-poster=$(grep --color -Eo 'https.+\.jpg' <<< $metadadosfilmes)                                        
+	# Coloca o campo do pôster do filme dentro de $poster
+	poster=$(grep --color -Eo 'https.+\.jpg' <<< $metadadosfilmes)                                        
+}
 
 dadosordenados=$(sed -E 's|\,+|\n|g ;                                                                 # Tudo que for seguido de vírgula, acrescenta nova linha
                          s|"||g ;                                                                     # Apaga aspas
