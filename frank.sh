@@ -28,7 +28,6 @@ metadados_format() {
 
 	# Coloca o campo do pôster do filme dentro de $poster
 	poster=$(grep --color -Eo 'https.+\.jpg' <<< $metadadosfilmes)                                        
-}
 
 dadosordenados=$(sed -E 's|\,+|\n|g ;                                                                 # Tudo que for seguido de vírgula, acrescenta nova linha
                          s|"||g ;                                                                     # Apaga aspas
@@ -41,6 +40,7 @@ dadosordenados=$(sed -E 's|\,+|\n|g ;                                           
 			 s|imdb; |IMDB|g ;                                                            # Troca imdb; por IMDB 
 			 s|Box; |Box|g  ;                                                             # Retira o ; de Box
 			 s|Poster.+\.jpg||g' <<< $metadadosfilmes)                                    # Apaga a url do poster
+}
 
 # Envia dados ordenados para o sed removendo as linhas vazias
 sed -E '/^$/d' <<< "$dadosordenados"
