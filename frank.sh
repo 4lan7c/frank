@@ -29,7 +29,7 @@ metadadosfilmes=$(curl -s $omdb)
 # Coloca o campo do pôster do filme dentro de $poster
 poster=$(grep --color -Eo 'https.+\.jpg' <<< $metadadosfilmes)                                        
 
-dados_ordenados=$(sed -E 's|\,+|\n|g ;                                                                 # Tudo que for seguido de vírgula, acrescenta nova linha
+dadosordenados=$(sed -E 's|\,+|\n|g ;                                                                 # Tudo que for seguido de vírgula, acrescenta nova linha
                          s|"||g ;                                                                     # Apaga aspas
                          s|\{||g ;                                                                    # Apaga {
 			             s|\}||g ;                                                                    # Apaga }
