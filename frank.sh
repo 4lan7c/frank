@@ -29,19 +29,20 @@ metadados_format() {
 	metadadosfilmes=$(curl -s $omdb)                                                                      
 
 	# Coloca o campo do pôster do filme dentro de $poster
-	poster=$(grep --color -Eo 'https.+\.jpg' <<< $metadadosfilmes)                                        
+	poster=$(grep --color -Eo 'https.+\.jpg' <<< $metadadosfilmes)
+	                         
 
-	dadosordenados=$(sed -E 's|\,+|\n|g ;                                                                 # Tudo que for seguido de vírgula, acrescenta nova linha
-				 s|"||g ;                                                                     # Apaga aspas
-				 s|\{||g ;                                                                    # Apaga {
-				 s|\}||g ;                                                                    # Apaga }
-				 s|\n([0-9]+)|,\1|g ;                                                         # Substitui \n por vírgula seguida de (numeros)
-				 s|:([[:alnum:]])|: \1|g ;                                                    # Coloca um espaço em tudo que for seguido de :
-				 s|\n ||g;                                                                    # Remove \n
-				 s|([a-z])([A-Z])|\1; \2|g ;                                                  # Coloca ;+espaço entre ([a-z])([A-Z])
-				 s|imdb; |IMDB|g ;                                                            # Troca imdb; por IMDB
-				 s|Box; |Box|g  ;                                                             # Retira o ; de Box
-				 s|Poster.+\.jpg||g' <<< $metadadosfilmes)                                    # Apaga a url do poster
+	dadosordenados=$(sed -E 's|\,+|\n|g ;                                                     # Tudo que for seguido de vírgula, acrescenta nova linha
+				             s|"||g ;                                                         # Apaga aspas
+				             s|\{||g ;                                                        # Apaga {
+				             s|\}||g ;                                                        # Apaga }
+				             s|\n([0-9]+)|,\1|g ;                                             # Substitui \n por vírgula seguida de (numeros)
+			            	 s|:([[:alnum:]])|: \1|g ;                                        # Coloca um espaço em tudo que for seguido de :
+			             	 s|\n ||g;                                                        # Remove \n
+			            	 s|([a-z])([A-Z])|\1; \2|g ;                                      # Coloca ;+espaço entre ([a-z])([A-Z])
+			            	 s|imdb; |IMDB|g ;                                                # Troca imdb; por IMDB
+			             	 s|Box; |Box|g  ;                                                 # Retira o ; de Box
+			                 s|Poster.+\.jpg||g' <<< $metadadosfilmes)                        # Apaga a url do poster
 
 	# Envia dados ordenados para o sed removendo as linhas vazias
 	sed -E '/^$/d' <<< "$dadosordenados"
