@@ -13,14 +13,26 @@
 # -----------------------------------------------------------------------
 
 # PROCEDIMENTOS DE VALIDAÇÃO
+msg_erro[1]='Número incorreto de parâmetros'
+msg_erro[2]='Variável vazia'
+
+#Função para encerrar script com mensagem de erro
+erro() {
+
+	echo ${msg_erro[$1]}
+	echo "uso: frank.sh 'Título do Filme'"
+	exit $1
+
+}
+
 
 # FORMATAÇÃO DA URL
-url_format() {
-	# Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
-	filme=$(sed -E 's| |\+|g' <<< "$1")      
+# Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
+filme=$(sed -E 's| |\+|g' <<< $1)      
 
+url_format() {
 	# Troca titulo por $filme e coloca dentro da variável $omdb   
-	omdb=$(sed -E "s|\=.*([\&])|=$filme/\1|g; s| |%20|g" <<< "https://www.omdbapi.com/?t=titulo\&apikey=a18669d5")         
+	omdb=$(sed -E "s|\=.*([\&])|=$1/\1|g; s| |%20|g" <<< "https://www.omdbapi.com/?t=titulo\&apikey=a18669d5")         
 }
 
 # FORMATAÇÃO DOS METADADOS 
@@ -49,10 +61,16 @@ metadados_format() {
 
 } 
 
+# Valida o número de parâmetros, encerrando a execução caso seja diferente de 1
+[[ $# -ne 1 ]] && erro 1
 
-url_format
-metadados_format
-
+# Valida se a variável $filme ($PS1) tem contéudo, encerrando caso seja vazia e dando continuidade caso contrário
+if [[ -z $filme ]]; then
+	echo "Variável vazia"
+	erro 2
+else
+       	url_format $filme && metadados_format
+fi
 
 
 
