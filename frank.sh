@@ -23,6 +23,59 @@ erro() {
 	exit $1
 }
 
+# FUNÇÃO PARA ARMAZENAR A CHAVE DA API NO BASHRC
+chave_api() {
+	
+	menu_chave() {
+
+		titulo='ESCOLHA A FORMA COMO VOCÊ QUER TRABALHAR COM A CHAVE API DO OMDB 
+		Você pode usar o pass para armazenar a chave api ou pode adicionar ao bashrc'
+
+		# Vetor do menu
+		menu=(pass bashrc sair)
+
+		# Limpa o terminal
+		clear
+
+		# Exibe o titulo
+		echo "$titulo"
+
+		select opt in ${menu[@]}; do
+
+			# Sai do loop se escolher opção igual ao 
+			# Número de elementos do vetor 'menu'
+			[[ $REPLY == ${#menu[@]} ]] && break
+
+			# Qualquer opção maior do que o número de
+			# Elementos do vetor é invalida
+			[[ $REPLY -gt ${#menu[@]} ]] && {
+				# Informa opção inválida
+				echo 'Você deve escolher:
+				      1) pass
+				      2) bashrc
+				      3) sair '
+		        } || {
+			       # Exibe o número e a string da escolha
+			       echo "Você escolheu $REPLY: ${opt,,}"
+
+			       [[ $REPLY == '1' ]] && {
+				       # Se escolher o pass, verifica se está instalado, caso contrário, instala
+                                       verifica_instalacao=$(dpkg -l | grep -o $opt)
+
+				       apt update && apt install $opt -y &>/dev/null
+                       	}
+		        
+		        
+	
+	}
+
+
+	read -p 'Você já tem uma chave api no OMBD? [y/N] ' omdb_chave
+
+	[[ $ombd_chave == 'y' ]] || [[ -z $omdb_chave ]] &&
+
+}
+
 # FORMATAÇÃO DA URL
 # Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
 filme=$(sed -E 's| |\+|g' <<< $1)      
