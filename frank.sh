@@ -4,7 +4,7 @@
 # Projeto   : Frank 
 # Arquivo   : frank.sh
 # Descrição : Script para pegar metadados de filmes do OMDB - Frank - In Memorian - Um dos grandes personagens do cineclubismo brasileiro
-# Versão    : 0.0.2
+# Versão    : 0.0.3
 # Data      : 16/10/2026 - 15:49
 # Autor     : Alan Fernandes <4lan7ernandes@proton.me>
 # Licença   : GNU/GPL v3.0
@@ -18,13 +18,10 @@ msg_erro[2]='Variável vazia'
 
 #Função para encerrar script com mensagem de erro
 erro() {
-
 	echo ${msg_erro[$1]}
 	echo "uso: frank.sh 'Título do Filme'"
 	exit $1
-
 }
-
 
 # FORMATAÇÃO DA URL
 # Passa $1 para o sed e troca espaço por + e coloca dentro da variável $filme
@@ -43,7 +40,6 @@ metadados_format() {
 	# Coloca o campo do pôster do filme dentro de $poster
 	poster=$(grep --color -Eo 'https.+\.jpg' <<< $metadadosfilmes)
 	                         
-
 	dadosordenados=$(sed -E 's|\,+|\n|g ;                                                     # Tudo que for seguido de vírgula, acrescenta nova linha
 				             s|"||g ;                                                         # Apaga aspas
 				             s|\{||g ;                                                        # Apaga {
@@ -58,7 +54,6 @@ metadados_format() {
 
 	# Envia dados ordenados para o sed removendo as linhas vazias
 	sed -E '/^$/d' <<< "$dadosordenados"
-
 } 
 
 # Valida o número de parâmetros, encerrando a execução caso seja diferente de 1
